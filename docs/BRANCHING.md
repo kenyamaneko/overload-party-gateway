@@ -20,7 +20,7 @@ GitHub Ruleset で `main` に以下を設定している。
 | ワークフロー | トリガー | 役割 |
 |---|---|---|
 | [ci.yaml](../.github/workflows/ci.yaml) | PR: main | lint + テスト + 脆弱性スキャン + コード生成ドリフト検出。中身は common の `go-service-ci.yaml` に集約している |
-| [test-catalog.yaml](../.github/workflows/test-catalog.yaml) | push: main | `ci.yaml` を呼び、そのテスト結果からテスト観点カタログを生成して GitHub Pages に公開 |
+| [test-catalog.yaml](../.github/workflows/test-catalog.yaml) | push: main | `ci.yaml` を呼び、そのテスト結果からテストケースカタログを生成して GitHub Pages に公開 |
 | [deploy.yaml](../.github/workflows/deploy.yaml) | push: main / タグ `v*` / workflow_dispatch | dev へのデプロイ、タグからの stg 昇格、prod への手動昇格 |
 | [publish.yaml](../.github/workflows/publish.yaml) | workflow_dispatch | `packages/` 配下の Go モジュールのタグ付けと npm パッケージの Cloudsmith 公開 |
 
